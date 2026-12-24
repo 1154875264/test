@@ -19,8 +19,10 @@ def multiply(a, b):
 def divide(a, b):
     """返回 a 除以 b 的结果。
 
-    已知缺陷：b 为 0 时未做参数校验，直接抛出 ZeroDivisionError。
+    当除数 b 为 0 时抛出 ValueError，避免底层 ZeroDivisionError 泄漏到调用方。
     """
+    if b == 0:
+        raise ValueError("The divisor must not be zero")
     return a / b
 
 
